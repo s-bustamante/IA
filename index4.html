@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTIAGO BUSTAMANTE | Premium Portfolio v3.1</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,900&family=Inter:wght@400;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --bg: #fdfdfc; --fg: #1a1a1a; --accent: #ff4500; }
+        body { background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; }
+
+        .noise { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.06; background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>'); }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; pointer-events: none; }
+
+        .font-baroque { font-family: 'Bodoni Moda', serif; font-style: italic; }
+        .font-swiss { font-family: 'Inter', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.06em; }
+        .font-tech { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px; }
+
+        .img-container { position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(115%); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-container:hover img { filter: grayscale(0%) contrast(100%); transform: scale(1.03); }
+
+        #cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 10000; mix-blend-difference: exclusion; }
+        
+        .swiss-grid { position: fixed; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; z-index: 0; opacity: 0.02; }
+        .swiss-grid div { border-right: 1px solid black; height: 100%; }
+
+        .project-link { transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); color: rgba(26,26,26,0.3); position: relative; }
+        .project-link:hover { color: var(--fg); padding-left: 20px; }
+        .project-link::before { content: ''; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--accent); transition: width 0.4s ease; }
+        .project-link:hover::before { width: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="noise"></div>
+    <div class="swiss-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div id="canvas-container"></div>
+
+    <nav class="fixed top-0 w-full p-8 flex justify-between z-50 font-tech mix-blend-difference text-white">
+        <div class="flex flex-col">
+            <span>Santiago Bustamante</span>
+            <span class="text-[var(--accent)]">System Architect v3.1</span>
+        </div>
+        <div class="hidden md:block">EST. 2026 — QUITO, EC</div>
+    </nav>
+
+    <section class="h-screen flex flex-col justify-center px-[5vw] z-10 relative">
+        <div class="grid grid-cols-12 gap-4 w-full">
+            <div class="col-span-12 md:col-span-9">
+                <h1 class="font-swiss text-[15vw] leading-[0.82] hero-title">
+                    CORE<br><span class="font-baroque italic font-light lowercase text-[13vw] tracking-tighter">alchemy</span>
+                </h1>
+            </div>
+            <div class="col-span-12 md:col-span-3 flex flex-col justify-end items-end pb-12">
+                <div class="img-container aspect-[3/4] w-full mb-6 reveal-img overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800" alt="Tech Abstract">
+                </div>
+                <p class="font-tech text-right">01 / Hardware Core</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen z-10 relative flex items-center px-[5vw] py-40" id="projects-trigger">
+        <div class="w-full grid grid-cols-12 gap-10">
+            <div class="col-span-12 md:col-span-5 self-center">
+                <h2 class="font-swiss text-8xl mb-16 italic opacity-0 reveal-title">RECORDS_</h2>
+                <div class="flex flex-col gap-8 font-tech opacity-0 reveal-links">
+                    <div class="project-link border-b border-black/5 pb-8 cursor-pointer" data-index="0">01. OS_ARCHITECTURE</div>
+                    <div class="project-link border-b border-black/5 pb-8 cursor-pointer" data-index="1">02. BARE_METAL_DEV</div>
+                    <div class="project-link border-b border-black/5 pb-8 cursor-pointer" data-index="2">03. WEB_HISTORY_01</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen bg-[#141414] text-[#ecece7] z-10 relative flex items-center overflow-hidden">
+        <div class="grid grid-cols-12 w-full h-full min-h-screen">
+            <div class="col-span-12 md:col-span-6 p-[8vw] flex flex-col justify-center border-r border-white/5">
+                <h3 class="font-tech text-[var(--accent)] mb-12">/ 02 PHILOSOPHY</h3>
+                <p class="font-baroque text-5xl md:text-7xl leading-[1.1] mb-12 italic reveal-phil">
+                    "La arquitectura de un sistema es su destino."
+                </p>
+                <p class="text-xl opacity-50 max-w-md font-light reveal-phil leading-relaxed">
+                    Uniendo la precisión técnica del mantenimiento de hardware con la fluidez del diseño suizo. No construyo sitios, diseño ecosistemas digitales de alto rendimiento.
+                </p>
+            </div>
+            <div class="col-span-12 md:col-span-6 h-64 md:h-auto overflow-hidden">
+                <div class="img-container h-full w-full reveal-img-2">
+                    <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=1200" alt="Architecture Detail">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#fdfdfc] z-10 relative">
+        <div class="px-8 pt-24 pb-8">
+            <div class="flex flex-col md:flex-row justify-between items-end border-t border-[var(--accent)] pt-8">
+                <div class="flex flex-col gap-4">
+                    <h2 class="font-swiss text-[8vw] leading-none mb-4">SANTIAGO B.</h2>
+                    <div class="flex gap-10 font-tech text-[var(--accent)]">
+                        <a href="#" class="hover:italic">LINKEDIN</a>
+                        <a href="#" class="hover:italic">INSTAGRAM</a>
+                        <a href="#" class="hover:italic">GET_IN_TOUCH</a>
+                    </div>
+                </div>
+                <div class="font-tech text-right mt-12 md:mt-0">
+                    <p class="mb-2">ALL RIGHTS RESERVED — 2026</p>
+                    <p class="opacity-30">NO WIKIPEDIA SOURCES USED IN THIS ARCHIVE</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- MOTOR 3D: VINILO REALISTA V3.1 ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Geometría Ultra-Smooth
+        const geometry = new THREE.CylinderGeometry(2, 2, 0.05, 256);
+        
+        // Simulación de Surcos (Bump Map Procedural)
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        for (let i = 0; i < 512; i += 2) {
+            ctx.strokeStyle = `rgba(255,255,255,${Math.random() * 0.1 + 0.05})`;
+            ctx.beginPath();
+            ctx.arc(256, 256, i / 2, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        const grooveTexture = new THREE.CanvasTexture(canvas);
+
+        const material = new THREE.MeshPhysicalMaterial({ 
+            color: 0x080808,
+            metalness: 0.4,
+            roughness: 0.4,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.05,
+            bumpMap: grooveTexture,
+            bumpScale: 0.002,
+            reflectivity: 1.0
+        });
+        
+        const vinyl = new THREE.Mesh(geometry, material);
+        vinyl.rotation.x = Math.PI / 2;
+        scene.add(vinyl);
+
+        // Etiqueta Premium
+        const labelCanvas = document.createElement('canvas');
+        labelCanvas.width = 512; labelCanvas.height = 512;
+        const lCtx = labelCanvas.getContext('2d');
+        lCtx.fillStyle = '#ff4500';
+        lCtx.fillRect(0, 0, 512, 512);
+        lCtx.fillStyle = '#fff'; lCtx.font = '900 60px Inter'; lCtx.textAlign = 'center';
+        lCtx.fillText('SANTIAGO', 256, 220);
+        lCtx.font = 'italic 40px Bodoni Moda'; lCtx.fillText('Alquimia Digital', 256, 280);
+        lCtx.font = '20px JetBrains Mono'; lCtx.fillText('SYSTEM_ARCH_3.1', 256, 340);
+        
+        const labelTexture = new THREE.CanvasTexture(labelCanvas);
+        const label = new THREE.Mesh(
+            new THREE.CircleGeometry(0.85, 128),
+            new THREE.MeshStandardMaterial({ map: labelTexture, roughness: 1 })
+        );
+        label.position.z = 0.026;
+        vinyl.add(label);
+
+        // Iluminación de Estudio Refinada
+        const keyLight = new THREE.SpotLight(0xffffff, 2);
+        keyLight.position.set(5, 5, 10);
+        keyLight.angle = 0.3;
+        scene.add(keyLight);
+        
+        const accentLight = new THREE.PointLight(0xff4500, 1.5, 10);
+        accentLight.position.set(-5, -2, 2);
+        scene.add(accentLight);
+        
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+        camera.position.z = 6;
+
+        // ANIMACIONES GSAP
+        gsap.to(vinyl.rotation, {
+            z: Math.PI * 8,
+            scrollTrigger: {
+                trigger: "#projects-trigger",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1
+            }
+        });
+
+        gsap.fromTo(vinyl.position, { x: 10, y: -2 }, { 
+            x: 2.5, y: 0, 
+            scrollTrigger: {
+                trigger: "#projects-trigger",
+                start: "top center",
+                end: "center center",
+                scrub: 1.5
+            }
+        });
+
+        // REVELACIONES
+        const reveals = [
+            { el: ".reveal-title", start: "top 80%" },
+            { el: ".reveal-links", start: "top 75%" },
+            { el: ".reveal-phil", start: "top 70%" }
+        ];
+
+        reveals.forEach(r => {
+            gsap.to(r.el, { 
+                opacity: 1, y: 0, duration: 1.2, ease: "expo.out",
+                scrollTrigger: { trigger: r.el, start: r.start }
+            });
+        });
+
+        // FÍSICA E INERCIA
+        let targetSpeed = 0.003;
+        let speed = 0.003;
+        
+        document.querySelectorAll('.project-link').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                targetSpeed = 0.025;
+                gsap.to(vinyl.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.8 });
+            });
+            link.addEventListener('mouseleave', () => {
+                targetSpeed = 0.003;
+                gsap.to(vinyl.scale, { x: 1, y: 1, z: 1, duration: 0.8 });
+            });
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            speed += (targetSpeed - speed) * 0.05;
+            vinyl.rotation.z += speed;
+            // Bamboleo físico (Wobble)
+            vinyl.rotation.x = Math.PI/2 + Math.sin(Date.now() * 0.001) * 0.02;
+            vinyl.rotation.y = Math.sin(Date.now() * 0.0015) * 0.02;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // CURSOR
+        const cursor = document.getElementById('cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.3 });
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
